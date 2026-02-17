@@ -1,216 +1,256 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookNest · клуб чтения</title>
-    <!-- Tailwind via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- добавим чуть кастомных теней/плавностей (необязательно, но уютно) -->
-    <style>
-        body { scroll-behavior: smooth; }
-        .card-hover { transition: all 0.2s ease; }
-        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02); }
-        .faq-border { border-bottom: 1px solid #f0e9e1; }
-        .svg-soft { filter: drop-shadow(0 8px 12px rgba(170, 140, 110, 0.15)); }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookNest — клуб чтения по подписке</title>
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-[#fcf9f6] text-[#2e2b28] font-sans antialiased">
+<body class="bg-amber-50 text-gray-800 scroll-smooth">
 
-    <!-- Header -->
-    <header class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between flex-wrap">
-        <div class="text-3xl font-semibold tracking-tight text-[#3d2f24]">📘 BookNest</div>
-        <nav class="hidden md:flex space-x-8 text-[#4d3f35] font-medium">
-            <a href="#how" class="hover:text-[#b45f3a] transition">Как работает</a>
-            <a href="#pricing" class="hover:text-[#b45f3a] transition">Тарифы</a>
-            <a href="#reviews" class="hover:text-[#b45f3a] transition">Отзывы</a>
-            <a href="#faq" class="hover:text-[#b45f3a] transition">FAQ</a>
-        </nav>
-        <a href="#apply" class="bg-[#b45f3a] text-white px-6 py-2.5 rounded-full text-sm font-semibold shadow-md hover:bg-[#9e4f2f] transition">Оформить</a>
-    </header>
+  <!-- Header -->
+  <header class="bg-white shadow-sm fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="text-2xl font-bold text-amber-700">BookNest</div>
+      <nav class="hidden md:flex space-x-8 text-sm font-medium">
+        <a href="#how" class="hover:text-amber-600">Как работает</a>
+        <a href="#pricing" class="hover:text-amber-600">Тарифы</a>
+        <a href="#reviews" class="hover:text-amber-600">Отзывы</a>
+        <a href="#faq" class="hover:text-amber-600">FAQ</a>
+      </nav>
+      <a href="#apply" class="bg-amber-600 text-white px-4 py-2 rounded-xl hover:bg-amber-700 transition">
+        Оформить
+      </a>
+    </div>
+  </header>
 
-    <!-- Hero с SVG справа -->
-    <section class="max-w-7xl mx-auto px-6 pt-16 pb-20 flex flex-col md:flex-row items-center gap-12">
-        <div class="flex-1">
-            <h1 class="text-5xl md:text-6xl font-bold leading-tight text-[#2e2b28]">Читать. Обсуждать.<br>Не боясь спойлеров.</h1>
-            <p class="text-lg md:text-xl text-[#5e4d40] mt-6 max-w-lg">Клуб по подписке: персональные подборки, план чтения и встречи без спойлеров. Уютное сообщество.</p>
-            <div class="flex gap-4 mt-8">
-                <a href="#apply" class="bg-[#b45f3a] text-white px-8 py-3 rounded-full text-lg font-medium shadow hover:bg-[#9e4f2f]">🍃 Вступить</a>
-                <a href="#pricing" class="border-2 border-[#b45f3a] text-[#b45f3a] px-8 py-3 rounded-full text-lg font-medium hover:bg-[#fef3e9]">💰 Тарифы</a>
-            </div>
+  <!-- Hero -->
+  <section class="pt-32 pb-20">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h1 class="text-5xl font-bold leading-tight mb-6">
+          BookNest — уютный клуб чтения по подписке
+        </h1>
+        <p class="text-lg text-gray-600 mb-8">
+          Подбор книг, удобный план чтения и обсуждения без спойлеров.
+          Читайте регулярно и с удовольствием — вместе с единомышленниками.
+        </p>
+        <div class="flex space-x-4">
+          <a href="#apply" class="bg-amber-600 text-white px-6 py-3 rounded-xl hover:bg-amber-700 transition">
+            Вступить в клуб
+          </a>
+          <a href="#pricing" class="border border-amber-600 text-amber-700 px-6 py-3 rounded-xl hover:bg-amber-100 transition">
+            Посмотреть тарифы
+          </a>
         </div>
-        <div class="flex-1 flex justify-center svg-soft">
-            <!-- тематическая SVG: открытая книга + закладка + звёздочки, уютные градиенты -->
-            <svg width="360" height="300" viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="bookGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f1d5b5"/><stop offset="100%" stop-color="#e3b692"/></linearGradient>
-                    <linearGradient id="pageGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fef7e9"/><stop offset="1" stop-color="#f6e5d3"/></linearGradient>
-                    <filter id="softshadow" x="-0.02" y="-0.02" width="1.1" height="1.1"><feDropShadow dx="4" dy="6" stdDeviation="6" flood-opacity="0.1"/></filter>
-                </defs>
-                <!-- левая страница (фон) -->
-                <rect x="70" y="60" width="90" height="140" rx="10" fill="url(#pageGrad)" filter="url(#softshadow)" />
-                <!-- правая страница -->
-                <rect x="160" y="60" width="90" height="140" rx="10" fill="url(#pageGrad)" filter="url(#softshadow)" />
-                <!-- корешок / обложка (переплет) -->
-                <rect x="145" y="55" width="30" height="150" rx="8" fill="url(#bookGrad)" filter="url(#softshadow)" />
-                <!-- закладка (лента) -->
-                <path d="M185 55 L195 40 L205 55 L195 70 L185 55" fill="#d97c4a" opacity="0.9" filter="url(#softshadow)"/>
-                <!-- линии текста (намёк на строчки) -->
-                <line x1="85" y1="100" x2="145" y2="100" stroke="#b79b82" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="85" y1="120" x2="130" y2="120" stroke="#b79b82" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="175" y1="100" x2="235" y2="100" stroke="#b79b82" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="175" y1="120" x2="220" y2="120" stroke="#b79b82" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- звёздочки вокруг -->
-                <circle cx="260" cy="90" r="6" fill="#f6c99c" />
-                <circle cx="280" cy="150" r="4" fill="#eab77c" />
-                <circle cx="240" cy="190" r="5" fill="#f3cca3" />
-                <circle cx="90" cy="30" r="5" fill="#e1b388" />
-                <circle cx="310" cy="220" r="7" fill="#eed0af" />
-                <!-- маленькие искорки -->
-                <path d="M265 86 L271 86 L268 92 L265 86" fill="#ffe6c0" />
-                <path d="M285 146 L291 146 L288 152 L285 146" fill="#ffddb0" />
-                <path d="M95 26 L101 26 L98 32 L95 26" fill="#ffdbb5" />
-            </svg>
+      </div>
+
+      <!-- SVG Illustration -->
+      <div class="flex justify-center">
+        <svg width="400" height="320" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fcd34d"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+            <linearGradient id="pageGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#fef3c7"/>
+            </linearGradient>
+          </defs>
+
+          <rect x="0" y="0" width="400" height="320" rx="30" fill="url(#bgGrad)" opacity="0.15"/>
+
+          <!-- Book -->
+          <rect x="80" y="100" width="120" height="140" rx="8" fill="url(#pageGrad)" stroke="#d97706" stroke-width="3"/>
+          <rect x="200" y="100" width="120" height="140" rx="8" fill="url(#pageGrad)" stroke="#d97706" stroke-width="3"/>
+          <line x1="200" y1="100" x2="200" y2="240" stroke="#d97706" stroke-width="3"/>
+
+          <!-- Bookmark -->
+          <polygon points="260,100 280,100 280,160 270,150 260,160" fill="#ef4444"/>
+
+          <!-- Stars -->
+          <polygon points="100,60 105,75 120,75 108,85 113,100 100,90 87,100 92,85 80,75 95,75" fill="#facc15"/>
+          <polygon points="300,50 304,62 318,62 307,70 311,82 300,74 289,82 293,70 282,62 296,62" fill="#facc15"/>
+          <polygon points="340,120 344,132 358,132 347,140 351,152 340,144 329,152 333,140 322,132 336,132" fill="#facc15"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-12">Как это работает</h2>
+      <div class="grid md:grid-cols-3 gap-10">
+        <div>
+          <div class="text-amber-600 text-4xl mb-4">1</div>
+          <h3 class="font-semibold mb-2">Подбор книги</h3>
+          <p class="text-gray-600">Каждый месяц мы выбираем книгу с учётом жанра и интересов участников.</p>
         </div>
-    </section>
-
-    <!-- Как работает (3 шага) -->
-    <section id="how" class="max-w-7xl mx-auto px-6 py-20">
-        <h2 class="text-4xl font-bold text-center text-[#2e2b28] mb-16">Как это устроено</h2>
-        <div class="grid md:grid-cols-3 gap-12">
-            <div class="bg-white/60 p-8 rounded-3xl shadow-sm card-hover"><span class="text-5xl block mb-4">📦</span><h3 class="text-2xl font-semibold mb-2">Анкета и подбор</h3><p class="text-[#5b4b40]">Заполняете вкусы — мы подбираем 3 книги на месяц, которых нет в вашем списке.</p></div>
-            <div class="bg-white/60 p-8 rounded-3xl shadow-sm card-hover"><span class="text-5xl block mb-4">📅</span><h3 class="text-2xl font-semibold mb-2">План без спойлеров</h3><p class="text-[#5b4b40]">Дорожная карта чтения по главам + вопросы для обсуждения.</p></div>
-            <div class="bg-white/60 p-8 rounded-3xl shadow-sm card-hover"><span class="text-5xl block mb-4">☕</span><h3 class="text-2xl font-semibold mb-2">Встречи онлайн</h3><p class="text-[#5b4b40]">Раз в неделю чат / зум — обсуждаем строго без спойлеров дальше.</p></div>
+        <div>
+          <div class="text-amber-600 text-4xl mb-4">2</div> 
+            <h3 class="font-semibold mb-2">План чтения</h3>
+          <p class="text-gray-600">Вы получаете удобный график и рекомендации, чтобы читать без перегруза.</p>
         </div>
-    </section>
-
-    <!-- Тарифы Start / Plus / Pro -->
-    <section id="pricing" class="max-w-7xl mx-auto px-6 py-16 bg-[#f7efe7] rounded-4xl">
-        <h2 class="text-4xl font-bold text-center text-[#2e2b28] mb-4">Клубные карты</h2>
-        <p class="text-center text-[#6e5b4e] mb-12">Все тарифы включают доступ к обсуждениям и подборки.</p>
-        <div class="grid md:grid-cols-3 gap-8">
-            <!-- Start -->
-            <div class="bg-white p-8 rounded-3xl shadow-sm card-hover border border-[#eed6c2]">
-                <h3 class="text-2xl font-bold mb-1">Start</h3>
-                <div class="text-3xl font-black my-4">790₽ <span class="text-base font-normal text-[#7d6a5c]">/мес</span></div>
-                <ul class="space-y-3 mb-8 text-[#4d3f35]">
-                    <li>✓ 1 книга в подборке</li>
-                    <li>✓ План чтения (базовый)</li>
-                    <li>✓ Чат без спойлеров</li>
-                    <li>✓ Еженедельные вопросы</li>
-                </ul>
-                <a href="#apply" class="block text-center border-2 border-[#b45f3a] text-[#b45f3a] py-2 rounded-full font-medium hover:bg-[#b45f3a] hover:text-white transition">Выбрать →</a>
-            </div>
-            <!-- Plus (с пометкой популярный) -->
-            <div class="bg-white p-8 rounded-3xl shadow-lg card-hover border-2 border-[#b45f3a] relative">
-                <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#b45f3a] text-white px-4 py-0.5 rounded-full text-sm">🔥 самый популярный</span>
-                <h3 class="text-2xl font-bold mb-1 mt-2">Plus</h3>
-                <div class="text-3xl font-black my-4">1390₽ <span class="text-base font-normal text-[#7d6a5c]">/мес</span></div>
-                <ul class="space-y-3 mb-8 text-[#4d3f35]">
-                    <li>✓ 3 книги в подборке</li>
-                    <li>✓ План + подсказки авторов</li>
-                    <li>✓ Чат + закрытые эфиры</li>
-                    <li>✓ Еженедельные созвоны</li>
-                </ul>
-                <a href="#apply" class="block text-center bg-[#b45f3a] text-white py-2 rounded-full font-medium hover:bg-[#9e4f2f] transition">Выбрать →</a>
-            </div>
-            <!-- Pro -->
-            <div class="bg-white p-8 rounded-3xl shadow-sm card-hover border border-[#eed6c2]">
-                <h3 class="text-2xl font-bold mb-1">Pro</h3>
-                <div class="text-3xl font-black my-4">2190₽ <span class="text-base font-normal text-[#7d6a5c]">/мес</span></div>
-                <ul class="space-y-3 mb-8 text-[#4d3f35]">
-                    <li>✓ 5+ книг (включая новинки)</li>
-                    <li>✓ Персональный план чтения</li>
-                    <li>✓ Встречи с авторами</li>
-                    <li>✓ Ранний доступ к бестселлерам</li>
-                </ul>
-                <a href="#apply" class="block text-center border-2 border-[#b45f3a] text-[#b45f3a] py-2 rounded-full font-medium hover:bg-[#b45f3a] hover:text-white transition">Выбрать →</a>
-            </div>
+        <div>
+          <div class="text-amber-600 text-4xl mb-4">3</div>
+          <h3 class="font-semibold mb-2">Обсуждение</h3>
+          <p class="text-gray-600">Общаемся без спойлеров, делимся мыслями и открываем новые смыслы.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Форма заявки (#apply) -->
-    <section id="apply" class="max-w-3xl mx-auto px-6 py-20">
-        <h2 class="text-4xl font-bold text-center text-[#2e2b28] mb-4">Стать участником</h2>
-        <p class="text-center text-[#6e5b4e] mb-10">Заполните заявку — мы пришлём приглашение в чат</p>
-        <div class="bg-white p-8 rounded-4xl shadow-md border border-[#eadacb]">
-            <form id="clubForm" onsubmit="event.preventDefault(); validateAndSend();">
-                <div class="mb-5">
-                    <label class="block font-medium text-[#3d3028] mb-1">Имя <span class="text-[#b45f3a]">*</span></label>
-                    <input type="text" id="name" class="w-full border border-[#dccfc4] p-3 rounded-2xl focus:ring-2 focus:ring-[#b45f3a] outline-none" placeholder="Как к вам обращаться?">
-                </div>
-                <div class="mb-5">
-                    <label class="block font-medium text-[#3d3028] mb-1">Телефон <span class="text-[#b45f3a]">*</span></label>
-                    <input type="tel" id="phone" class="w-full border border-[#dccfc4] p-3 rounded-2xl focus:ring-2 focus:ring-[#b45f3a] outline-none" placeholder="+7 (___) ___ __ __">
-                </div>
-                <div class="mb-5">
-                    <label class="block font-medium text-[#3d3028] mb-1">Тариф <span class="text-[#b45f3a]">*</span></label>
-                    <select id="tariff" class="w-full border border-[#dccfc4] p-3 rounded-2xl bg-white focus:ring-2 focus:ring-[#b45f3a] outline-none">
-                        <option value="" disabled selected>— выберите тариф —</option>
-                        <option value="Start">Start (790₽)</option>
-                        <option value="Plus">Plus (1390₽)</option>
-                        <option value="Pro">Pro (2190₽)</option>
-                    </select>
-                </div>
-                <div class="mb-6">
-                    <label class="block font-medium text-[#3d3028] mb-1">Комментарий (необяз.)</label>
-                    <textarea id="comment" rows="3" class="w-full border border-[#dccfc4] p-3 rounded-2xl focus:ring-2 focus:ring-[#b45f3a] outline-none" placeholder="Любимые жанры, пожелания..."></textarea>
-                </div>
-                <p class="text-xs text-[#8f7b6c] mb-5">Нажимая «Вступить», вы соглашаетесь с политикой обработки данных.</p>
-                <button type="submit" class="w-full bg-[#b45f3a] text-white py-4 rounded-full text-xl font-semibold shadow-md hover:bg-[#9e4f2f] transition">📥 Вступить в клуб</button>
-            </form>
+  <!-- Pricing -->
+  <section id="pricing" class="py-20">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-12">Тарифы</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="bg-white p-8 rounded-2xl shadow">
+          <h3 class="text-xl font-semibold mb-2">Start</h3>
+          <p class="text-amber-600 text-2xl font-bold mb-4">990 ₽ / мес</p>
+          <ul class="text-gray-600 mb-6 space-y-2">
+            <li>1 книга в месяц</li>
+            <li>План чтения</li>
+            <li>Чат без спойлеров</li>
+            <li>Поддержка куратора</li>
+          </ul>
+          <a href="#apply" class="bg-amber-600 text-white px-4 py-2 rounded-xl hover:bg-amber-700">Выбрать</a>
         </div>
-    </section>
 
-    <!-- Отзывы (3 карточки) -->
-    <section id="reviews" class="max-w-7xl mx-auto px-6 py-16">
-        <h2 class="text-4xl font-bold text-center text-[#2e2b28] mb-12">Отзывы участников</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white p-7 rounded-3xl shadow-sm border border-[#efded0] card-hover"><p class="italic text-[#4d3f35]">«Никаких спойлеров — это магия! Обсуждаем книгу, а следующий поворот остаётся тайной.»</p><div class="mt-5 font-bold">— Елена, 2 года в клубе</div></div>
-            <div class="bg-white p-7 rounded-3xl shadow-sm border border-[#efded0] card-hover"><p class="italic text-[#4d3f35]">«Подборки будто читают мои мысли. Плюс тариф Plus — идеальный баланс цены и книг.»</p><div class="mt-5 font-bold">— Михаил, тариф Plus</div></div>
-            <div class="bg-white p-7 rounded-3xl shadow-sm border border-[#efded0] card-hover"><p class="italic text-[#4d3f35]">«После работы захожу в чат — уютно, тепло, и никаких случайных спойлеров из‑за опоздания.»</p><div class="mt-5 font-bold">— Алина, 8 месяцев</div></div>
+        <div class="bg-white p-8 rounded-2xl shadow border-2 border-amber-600">
+          <h3 class="text-xl font-semibold mb-2">Plus</h3>
+          <p class="text-amber-600 text-2xl font-bold mb-4">1490 ₽ / мес</p>
+          <ul class="text-gray-600 mb-6 space-y-2">
+            <li>2 книги в месяц</li>
+            <li>Расширенный план</li>
+            <li>Закрытые встречи</li>
+            <li>Бонусные материалы</li>
+          </ul>
+          <a href="#apply" class="bg-amber-600 text-white px-4 py-2 rounded-xl hover:bg-amber-700">Выбрать</a>
         </div>
-    </section>
 
-    <!-- FAQ (5 статичных секций с разделителями) -->
-    <section id="faq" class="max-w-4xl mx-auto px-6 py-16">
-        <h2 class="text-4xl font-bold text-center text-[#2e2b28] mb-12">Часто спрашивают</h2>
-        <div class="divide-y divide-[#e4d7cb]">
-            <div class="py-6"><h3 class="text-xl font-semibold">❓ Что значит «без спойлеров»?</h3><p class="text-[#5f4d3f] mt-2">Обсуждение разбито по главам: в чате можно заходить только в те треды, которые прочитали.</p></div>
-            <div class="py-6"><h3 class="text-xl font-semibold">❓ Можно ли заморозить подписку?</h3><p class="text-[#5f4d3f] mt-2">Да, в личном кабинете можно поставить паузу до 3 месяцев, книги не сгорают.</p></div>
-            <div class="py-6"><h3 class="text-xl font-semibold">❓ Какие форматы книг?</h3><p class="text-[#5f4d3f] mt-2">Электронные (FB2, EPUB, PDF) и аудио в бонусных тарифах. Бумажные пока в тесте.</p></div>
-            <div class="py-6"><h3 class="text-xl font-semibold">❓ Есть ли пробный период?</h3><p class="text-[#5f4d3f] mt-2">7 дней за 99₽ — доступ ко всем тарифам и первому обсуждению.</p></div>
-            <div class="py-6"><h3 class="text-xl font-semibold">❓ Что за обсуждения без спойлеров на практике?</h3><p class="text-[#5f4d3f] mt-2">Модерируемые комнаты: вы пишете только о прочитанных главах, бот скрывает сообщения о будущем.</p></div>
+        <div class="bg-white p-8 rounded-2xl shadow">
+          <h3 class="text-xl font-semibold mb-2">Pro</h3>
+          <p class="text-amber-600 text-2xl font-bold mb-4">1990 ₽ / мес</p>
+          <ul class="text-gray-600 mb-6 space-y-2">
+            <li>3 книги в месяц</li>
+            <li>Индивидуальный трек</li>
+            <li>Живые обсуждения</li>
+            <li>Доступ к архиву клуба</li>
+          </ul>
+          <a href="#apply" class="bg-amber-600 text-white px-4 py-2 rounded-xl hover:bg-amber-700">Выбрать</a>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="bg-[#e2d4c8] py-10 px-6">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-            <div class="text-2xl font-semibold text-[#3d2f24]">📚 BookNest</div>
-            <div class="text-sm text-[#58473b]">© 2025 Клуб чтения без спойлеров</div>
-            <div class="space-x-6 text-sm">
-                <a href="#" class="text-[#58473b] hover:underline">Политика</a>
-                <a href="#" class="text-[#58473b] hover:underline">Договор</a>
-            </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apply -->
+  <section id="apply" class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-10">Оформление заявки</h2>
+      <form id="applyForm" class="space-y-6 bg-amber-50 p-8 rounded-2xl shadow">
+        <input type="text" id="name" placeholder="Имя" class="w-full p-3 rounded-xl border" />
+        <input type="tel" id="phone" placeholder="Телефон" class="w-full p-3 rounded-xl border" />
+        <select id="tariff" class="w-full p-3 rounded-xl border">
+          <option value="">Выберите тариф</option>
+          <option>Start</option>
+          <option>Plus</option>
+          <option>Pro</option>
+        </select>
+        <textarea id="comment" placeholder="Комментарий (необязательно)" class="w-full p-3 rounded-xl border"></textarea>
+        <button type="submit" class="w-full bg-amber-600 text-white py-3 rounded-xl hover:bg-amber-700">
+          Вступить в клуб
+        </button>
+        <p class="text-sm text-gray-500 text-center">
+          Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-20">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold mb-12">Отзывы</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <p class="text-gray-600 mb-4">«Наконец-то читаю регулярно. Атмосфера клуба мотивирует!»</p>
+          <div class="font-semibold">Анна</div>
         </div>
-    </footer>
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <p class="text-gray-600 mb-4">«Очень нравится формат без спойлеров и чёткий план.»</p>
+            <div class="font-semibold">Игорь</div>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <p class="text-gray-600 mb-4">«Открыл для себя новых авторов и отличное сообщество.»</p>
+          <div class="font-semibold">Мария</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Небольшой скрипт валидации формы (ровно по ТЗ) -->
-    <script>
-        function validateAndSend() {
-            const name = document.getElementById('name').value.trim();
-            const phone = document.getElementById('phone').value.trim();
-            const tariff = document.getElementById('tariff').value;
+  <!-- FAQ -->
+  <section id="faq" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-12">FAQ</h2>
+      <div class="space-y-6">
+        <div>
+          <h3 class="font-semibold">Можно ли отменить подписку?</h3>
+          <p class="text-gray-600">Да, вы можете отменить подписку в любой момент.</p>
+        </div>
+        <hr>
+        <div>
+          <h3 class="font-semibold">Книги входят в стоимость?</h3>
+          <p class="text-gray-600">Мы даём рекомендации, книги приобретаются отдельно.</p>
+        </div>
+        <hr>
+        <div>
+          <h3 class="font-semibold">Есть ли встречи онлайн?</h3>
+          <p class="text-gray-600">Да, в тарифах Plus и Pro доступны закрытые встречи.</p>
+        </div>
+        <hr>
+        <div>
+          <h3 class="font-semibold">Подойдёт ли новичкам?</h3>
+          <p class="text-gray-600">Да, план чтения адаптирован под разный уровень подготовки.</p>
+        </div>
+        <hr>
+        <div>
+          <h3 class="font-semibold">Как проходит обсуждение?</h3>
+          <p class="text-gray-600">Мы обсуждаем главы по графику без спойлеров вперёд.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            if (!name || !phone || !tariff) {
-                alert("Заполните имя, телефон и выберите тариф.");
-            } else {
-                alert("Готово! Мы свяжемся и добавим вас в клуб.");
-                // можно сбросить, но необязательно — по желанию
-                // document.getElementById('clubForm').reset(); 
-            }
-        }
-    </script>
+  <!-- Footer -->
+  <footer class="bg-amber-100 py-6 text-center text-sm text-gray-600">
+    © 2026 BookNest. Все права защищены.
+    <div class="mt-2 space-x-4">
+      <a href="#" class="hover:text-amber-700">Политика конфиденциальности</a>
+      <a href="#" class="hover:text-amber-700">Контакты</a>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    document.getElementById('applyForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const tariff = document.getElementById('tariff').value;
+
+      if (name && phone && tariff) {
+        alert("Готово! Мы свяжемся и добавим вас в клуб.");
+        this.reset();
+      } else {
+        alert("Заполните имя, телефон и выберите тариф.");
+      }
+    });
+  </script>
+
 </body>
 </html>
